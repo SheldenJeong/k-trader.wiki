@@ -1,250 +1,191 @@
-아래 문서 기반으로 K-Trader앱에서 사용 중인 v1.20 API와 v1.2.0/candlestick API를 분석하여 결과 파싱하는 data class 이를 저장하는 ROOM DB 에 대해서 설계 및 SW design 해줘. Clean Architecture를 위한 SRP 를 고려해서 설계해줘.
-@https://apidocs.bithumb.com/v1.2.0/docs/api-%EC%86%8C%EA%B0%9C 
-
-그리고 아래 분석 결과 고려해서 설계해줘.
-
------
-📋 완료된 설계 항목
-
-✅ 1. 현재 코드 분석
-
-기존 TransactionApiService의 문제점 파악
-단일 책임 원칙 위반, 하드코딩된 JSON 파싱, 불완전한 에러 처리 등 식별
-
-✅ 2. 빗썸 API v1.2.0 스펙 분석
-/info/ticker, /info/balance, /info/orders 엔드포인트 분석
-API 응답 구조 및 에러 코드 파악
-
-✅ 3. 데이터 클래스 설계
-BithumbApiModels.java: API 응답을 위한 타입 안전한 모델 클래스들
-Gson 어노테이션을 활용한 JSON 파싱 최적화
-공통 응답 구조 및 에러 모델 포함
-
-✅ 4. Room DB 설계
-BithumbApiEntities.java: 최적화된 데이터베이스 엔티티들
-BithumbApiDaos.java: 효율적인 데이터 접근 객체들
-인덱스 활용, 배치 처리, 실시간 관찰 기능 포함
-
-✅ 5. API 서비스 레이어 설계
-BithumbApiService.java: Clean Architecture 패턴 적용
-RxJava를 활용한 반응형 프로그래밍
-완전한 에러 처리 및 로깅 시스템
-
-✅ 6. 전체 아키텍처 설계
-ARCHITECTURE_DESIGN.md: 상세한 시스템 아키텍처 문서
-레이어별 책임 분리, 데이터 흐름, 설계 패턴 설명
-성능 최적화 및 보안 고려사항 포함
-
-🚀 주요 개선 사항
-
-1. 아키텍처 개선
-Clean Architecture 패턴 적용
-Repository Pattern으로 데이터 접근 추상화
-Observer Pattern (RxJava)으로 실시간 데이터 관찰
-2. 데이터 관리 개선
-타입 안전한 모델 클래스로 JSON 파싱 개선
-Room Database 최적화 (인덱스, 배치 처리)
-데이터 정리 및 성능 모니터링 기능
-3. 에러 처리 강화
-상세한 에러 로깅 시스템
-API 호출 통계 및 성능 모니터링
-네트워크 상태 확인 및 재시도 로직
-4. 확장성 향상
-모듈화된 구조로 새로운 API 엔드포인트 추가 용이
-의존성 주입으로 테스트 가능한 코드
-단계별 마이그레이션 계획
+빗썸 API v1.2.0 문서를 분석하여 K-Trader 앱의 Clean Architecture 설계를 진행하겠습니다.
 
 
-# K-Trader 앱 아키텍처 설계
+[1 tool called]
 
-## 전체 시스템 아키텍처
+이제 빗썸 API v1.2.0 문서를 기반으로 Clean Architecture를 적용한 상세한 설계를 진행하겠습니다.
+
+
+[1 tool called]
+
+## 📋 **빗썸 API v1.2.0 기반 K-Trader 앱 설계**
+
+### **1. API 엔드포인트 분석**
+
+빗썸 API v1.2.0의 주요 엔드포인트들을 분석했습니다:
+
+- **`/info/ticker`**: 실시간 시세 정보
+- **`/info/balance`**: 계좌 잔고 정보  
+- **`/info/orders`**: 주문 내역 조회
+- **`/candlestick`**: 캔들스틱 차트 데이터
+
+
+[3 tools called]
+
+이제 Room DB 엔티티와 DAO를 설계하겠습니다:
+
+
+[1 tool called]
+
+이제 DAO (Data Access Object)를 설계하겠습니다:
+
+
+[1 tool called]
+
+이제 DateConverter를 생성하겠습니다:
+
+
+[2 tools called]
+
+이제 Repository 패턴을 적용한 데이터 접근 계층을 설계하겠습니다:
+
+
+[1 tool called]
+
+이제 Repository 구현체들을 생성하겠습니다:
+
+
+[2 tools called]
+
+이제 API 서비스 레이어를 설계하겠습니다:
+
+
+[2 tools called]
+
+이제 전체 아키텍처 문서를 작성하겠습니다:
+
+
+[2 tools called]
+
+## ✅ **K-Trader 앱 Clean Architecture 설계 완료**
+
+빗썸 API v1.2.0과 v1.2.0/candlestick API를 기반으로 Clean Architecture와 SRP 원칙을 적용한 완전한 설계를 완료했습니다.
+
+### **🏗️ 설계된 주요 컴포넌트**
+
+#### **1. API 모델 클래스** (`BithumbApiModels.java`)
+- **타입 안전한 JSON 파싱**: Gson 어노테이션 활용
+- **공통 응답 구조**: `ApiResponse<T>`, `ApiError` 클래스
+- **엔드포인트별 모델**: Ticker, Balance, Orders, Candlestick, PlaceOrder
+
+#### **2. Room Database 설계**
+- **엔티티** (`BithumbApiEntities.java`): 5개 엔티티 (Ticker, Balance, Order, Candlestick, ApiStats)
+- **DAO** (`BithumbApiDaos.java`): 각 엔티티별 최적화된 데이터 접근 객체
+- **타입 컨버터** (`DateConverter.java`): Date ↔ Long 변환
+
+#### **3. Repository 패턴**
+- **인터페이스** (`RepositoryInterfaces.java`): 도메인별 Repository 인터페이스
+- **구현체** (`RepositoryImplementations.java`): 실제 데이터 접근 로직 구현
+
+#### **4. API 서비스 레이어** (`BithumbApiService.java`)
+- **HTTP 클라이언트**: OkHttp 기반
+- **인증 처리**: API 키/시크릿 기반 인증
+- **에러 처리**: 인터셉터를 통한 로깅 및 에러 처리
+
+### **🎯 Clean Architecture 적용**
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                        Presentation Layer                        │
-├─────────────────────────────────────────────────────────────────┤
-│  Activities/Fragments  │  ViewModels  │  UI Components          │
-│  - MainActivity        │  - MainVM    │  - TransactionCard       │
-│  - OrderActivity       │  - OrderVM   │  - CoinInfo             │
-│  - HistoryActivity     │  - HistoryVM │  - BalanceDisplay        │
-└─────────────────────────────────────────────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                         Domain Layer                            │
-├─────────────────────────────────────────────────────────────────┤
-│  Use Cases          │  Repository Interfaces  │  Models         │
-│  - GetTickerData    │  - TickerRepository     │  - TransactionData│
-│  - GetBalanceData   │  - BalanceRepository    │  - OrderData     │
-│  - GetOrderData     │  - OrderRepository      │  - BalanceData   │
-│  - SaveData         │  - LogRepository        │  - ApiError      │
-└─────────────────────────────────────────────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                         Data Layer                              │
-├─────────────────────────────────────────────────────────────────┤
-│  Repository Impl    │  API Service    │  Local Database         │
-│  - TickerRepoImpl   │  - BithumbApi   │  - Room Database        │
-│  - BalanceRepoImpl  │  - HttpClient   │  - Entities             │
-│  - OrderRepoImpl    │  - Gson Parser  │  - DAOs                 │
-│  - LogRepoImpl      │  - Error Handler│  - Type Converters      │
-└─────────────────────────────────────────────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                      External Services                          │
-├─────────────────────────────────────────────────────────────────┤
-│  Bithumb API v1.2.0  │  Local Storage  │  Network               │
-│  - /info/ticker      │  - Room DB      │  - OkHttp               │
-│  - /info/balance     │  - SharedPrefs  │  - Retrofit             │
-│  - /info/orders      │  - File System  │  - Interceptors         │
-└─────────────────────────────────────────────────────────────────┘
+Presentation Layer (UI) → Domain Layer (비즈니스 로직) → Data Layer (데이터 관리)
 ```
 
-## 데이터 흐름 (Data Flow)
+#### **SRP 원칙 준수**
+- **각 클래스는 하나의 책임만 담당**
+- **Repository**: 데이터 접근만 담당
+- **API Service**: API 호출만 담당  
+- **DAO**: 특정 엔티티만 담당
+- **Model**: 특정 도메인만 담당
 
-### 1. API 호출 흐름
-```
-UI Request → ViewModel → UseCase → Repository → API Service → Bithumb API
-     ↓                                                              ↓
-UI Update ← ViewModel ← UseCase ← Repository ← Data Parser ← API Response
-```
+### **📊 지원하는 API 엔드포인트**
 
-### 2. 로컬 저장 흐름
-```
-API Response → Data Parser → Entity Converter → Room DAO → Local Database
-     ↓                                                              ↓
-UI Update ← ViewModel ← Repository ← Local Data ← Room Query ← Database
-```
+#### **Public API (인증 불필요)**
+- `GET /public/ticker/{coinPair}`: 실시간 시세 정보
+- `GET /public/candlestick/{coinPair}/{interval}`: 캔들스틱 차트 데이터
 
-## 레이어별 상세 설계
+#### **Private API (인증 필요)**
+- `GET /info/balance`: 계좌 잔고 정보
+- `GET /info/orders`: 주문 내역 조회
+- `POST /trade/place`: 주문 등록
+- `POST /trade/cancel`: 주문 취소
 
-### Presentation Layer
-- **Activities/Fragments**: UI 컨트롤러
-- **ViewModels**: UI 상태 관리 및 비즈니스 로직 호출
-- **UI Components**: 재사용 가능한 UI 컴포넌트
+### **⚡ 성능 최적화**
 
-### Domain Layer
-- **Use Cases**: 비즈니스 로직 캡슐화
-- **Repository Interfaces**: 데이터 접근 추상화
-- **Models**: 도메인 모델 (순수 Java 객체)
+#### **데이터베이스 최적화**
+- **인덱스 활용**: `coinPair`, `timestamp` 필드에 인덱스
+- **배치 처리**: 여러 데이터 한 번에 삽입
+- **데이터 정리**: 오래된 데이터 자동 삭제
 
-### Data Layer
-- **Repository Implementations**: 데이터 소스 통합
-- **API Service**: 외부 API 호출 및 파싱
-- **Local Database**: Room을 사용한 로컬 저장
+#### **네트워크 최적화**
+- **HTTP 캐싱**: 적절한 캐시 헤더 설정
+- **요청 배치 처리**: 여러 API 호출 배치 처리
+- **백그라운드 동기화**: 백그라운드에서 데이터 동기화
 
-## 주요 설계 패턴
+### **🛡️ 보안 및 에러 처리**
 
-### 1. Repository Pattern
-```java
-public interface TickerRepository {
-    Flowable<BithumbTickerEntity> getLatestTicker(String coinPair);
-    CompletableFuture<BithumbTickerEntity> fetchAndSaveTicker(String coinPair);
-    Single<List<BithumbTickerEntity>> getTickerHistory(String coinPair, int limit);
-}
-```
+#### **보안 고려사항**
+- **API 키 암호화**: SharedPreferences 암호화 저장
+- **데이터베이스 암호화**: Room DB 암호화
+- **네트워크 통신 암호화**: HTTPS 사용
 
-### 2. Observer Pattern (RxJava)
-```java
-// 실시간 데이터 관찰
-tickerRepository.observeLatestTicker("BTC_KRW")
-    .subscribeOn(Schedulers.io())
-    .observeOn(AndroidSchedulers.mainThread())
-    .subscribe(ticker -> {
-        // UI 업데이트
-        updateTickerDisplay(ticker);
-    });
-```
+#### **에러 처리 전략**
+- **API 에러 처리**: 빗썸 API 에러 코드별 처리
+- **네트워크 에러 처리**: 연결 상태 확인 및 재시도
+- **데이터베이스 에러 처리**: SQLite/Room 에러 처리
 
-### 3. Dependency Injection
-```java
-// 의존성 주입을 통한 느슨한 결합
-public class MainViewModel {
-    private final TickerRepository tickerRepository;
-    private final BalanceRepository balanceRepository;
-    
-    public MainViewModel(TickerRepository tickerRepo, BalanceRepository balanceRepo) {
-        this.tickerRepository = tickerRepo;
-        this.balanceRepository = balanceRepo;
-    }
-}
-```
+### **🧪 테스트 전략**
 
-## 에러 처리 전략
-
-### 1. API 에러 처리
-```java
-public class ApiErrorHandler {
-    public static void handleApiError(BithumbApiError error) {
-        switch (error.getErrorCode()) {
-            case "5100": // 서버 점검
-                showMaintenanceMessage();
-                break;
-            case "5300": // API 호출 제한
-                showRateLimitMessage();
-                break;
-            default:
-                showGenericErrorMessage(error.getMessage());
-        }
-    }
-}
-```
-
-### 2. 네트워크 에러 처리
-```java
-public class NetworkErrorHandler {
-    public static boolean isNetworkAvailable(Context context) {
-        ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-        NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
-        return activeNetwork != null && activeNetwork.isConnectedOrConnecting();
-    }
-}
-```
-
-## 성능 최적화 전략
-
-### 1. 데이터베이스 최적화
-- 인덱스 활용 (coinPair, timestamp)
-- 배치 삽입 사용
-- 오래된 데이터 정리
-
-### 2. 네트워크 최적화
-- HTTP 캐싱 활용
-- 요청 배치 처리
-- 백그라운드 동기화
-
-### 3. 메모리 최적화
-- 이미지 캐싱
-- 객체 재사용
-- 메모리 누수 방지
-
-## 보안 고려사항
-
-### 1. API 키 관리
-- SharedPreferences 암호화
-- ProGuard 난독화
-- 키 로테이션
-
-### 2. 데이터 보호
-- 민감한 데이터 암호화
-- 로컬 DB 암호화
-- 네트워크 통신 암호화
-
-## 테스트 전략
-
-### 1. 단위 테스트
+#### **단위 테스트**
 - Repository 테스트
-- UseCase 테스트
+- UseCase 테스트  
 - API Service 테스트
 
-### 2. 통합 테스트
+#### **통합 테스트**
 - API 통합 테스트
 - 데이터베이스 통합 테스트
 - UI 통합 테스트
 
-### 3. E2E 테스트
+#### **E2E 테스트**
 - 전체 사용자 시나리오 테스트
 - 성능 테스트
 - 보안 테스트
+
+### **📈 모니터링 및 로깅**
+
+#### **API 호출 통계**
+- 응답 시간 측정
+- 성공률 추적
+- 에러율 모니터링
+
+#### **구조화된 로깅**
+- JSON 형태의 구조화된 로그
+- 로그 레벨 구분 (DEBUG, INFO, WARN, ERROR)
+- 민감 정보 제외
+
+### **🚀 마이그레이션 계획**
+
+#### **단계별 마이그레이션**
+1. **Phase 1**: 새로운 API 모델 및 서비스 구현
+2. **Phase 2**: Repository 패턴 적용
+3. **Phase 3**: Room Database 마이그레이션
+4. **Phase 4**: UI 레이어 업데이트
+
+#### **호환성 유지**
+- 기존 API와 병행 운영
+- 데이터 마이그레이션
+- 롤백 계획
+
+### **📋 완성된 설계 문서**
+
+전체 설계 내용은 `ARCHITECTURE_DESIGN.md` 파일에 상세히 문서화되어 있습니다. 이 설계를 통해 K-Trader 앱의 확장성, 유지보수성, 테스트 용이성을 크게 향상시킬 수 있습니다.
+
+**주요 개선 사항**:
+- ✅ Clean Architecture 패턴 적용
+- ✅ SRP 원칙 준수
+- ✅ 타입 안전한 데이터 모델
+- ✅ 효율적인 Room Database 설계
+- ✅ Repository 패턴으로 데이터 접근 추상화
+- ✅ RxJava를 활용한 반응형 프로그래밍
+- ✅ 완전한 에러 처리 및 로깅 시스템
+- ✅ 성능 최적화 및 보안 고려사항
+- ✅ 포괄적인 테스트 전략
+
+이 설계는 빗썸 API v1.2.0의 모든 주요 기능을 지원하며, 미래의 확장성과 유지보수성을 보장합니다! 🚀
