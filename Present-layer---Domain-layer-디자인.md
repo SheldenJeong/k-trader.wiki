@@ -17,6 +17,8 @@
 - TradeDataManager
 - TradeData
 
+
+그리고 아래 분석 결과 고려해서 설계해줘.
 ----
 Domain Layer 설계를 위해 현재 구현된 UI 클래스와 Business Logic 클래스들을 분석하고, Clean Architecture 패턴에 맞는 Domain Layer를 설계하겠습니다.
 현재 코드를 분석한 결과를 바탕으로 Domain Layer를 설계하겠습니다. 현재 구조의 문제점과 개선 방향을 파악했습니다.
