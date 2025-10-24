@@ -1,4 +1,4 @@
-아래 문서 기반으로 K-Trader앱에서 사용 중인 v1.20 API와 v1.2.0/candlestick API를 분석하여 결과 파싱하는 data class 이를 저장하는 ROOM DB 에 대해서 설계 및 SW design 해줘.
+아래 문서 기반으로 K-Trader앱에서 사용 중인 v1.20 API와 v1.2.0/candlestick API를 분석하여 결과 파싱하는 data class 이를 저장하는 ROOM DB 에 대해서 설계 및 SW design 해줘. Clean Architecture를 위한 SRP 를 고려해서 설계해줘
 @https://apidocs.bithumb.com/v1.2.0/docs/api-%EC%86%8C%EA%B0%9C 
 
 -----
