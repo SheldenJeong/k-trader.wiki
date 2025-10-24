@@ -4,30 +4,40 @@
 -----
 K-Trader 앱 설계 완료
 빗썸 API v1.2.0 문서를 기반으로 K-Trader 앱의 종합적인 설계를 완료했습니다.
+
 📋 완료된 설계 항목
+
 ✅ 1. 현재 코드 분석
+
 기존 TransactionApiService의 문제점 파악
 단일 책임 원칙 위반, 하드코딩된 JSON 파싱, 불완전한 에러 처리 등 식별
+
 ✅ 2. 빗썸 API v1.2.0 스펙 분석
 /info/ticker, /info/balance, /info/orders 엔드포인트 분석
 API 응답 구조 및 에러 코드 파악
+
 ✅ 3. 데이터 클래스 설계
 BithumbApiModels.java: API 응답을 위한 타입 안전한 모델 클래스들
 Gson 어노테이션을 활용한 JSON 파싱 최적화
 공통 응답 구조 및 에러 모델 포함
+
 ✅ 4. Room DB 설계
 BithumbApiEntities.java: 최적화된 데이터베이스 엔티티들
 BithumbApiDaos.java: 효율적인 데이터 접근 객체들
 인덱스 활용, 배치 처리, 실시간 관찰 기능 포함
+
 ✅ 5. API 서비스 레이어 설계
 BithumbApiService.java: Clean Architecture 패턴 적용
 RxJava를 활용한 반응형 프로그래밍
 완전한 에러 처리 및 로깅 시스템
+
 ✅ 6. 전체 아키텍처 설계
 ARCHITECTURE_DESIGN.md: 상세한 시스템 아키텍처 문서
 레이어별 책임 분리, 데이터 흐름, 설계 패턴 설명
 성능 최적화 및 보안 고려사항 포함
+
 🚀 주요 개선 사항
+
 1. 아키텍처 개선
 Clean Architecture 패턴 적용
 Repository Pattern으로 데이터 접근 추상화
